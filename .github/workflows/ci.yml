@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main", "develop", "module/**", "feat/**" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+
+jobs:
+  crypto:
+    name: Crypto (Rust & WASM)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+        working-directory: packages/crypto
+      - name: Run clippy
+        run: cargo clippy --all-targets
+        working-directory: packages/crypto
+      - name: Run tests
+        run: cargo test --workspace
+        working-directory: packages/crypto
+
+  platform:
+    name: Platform (Go)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: packages/platform/go.mod
+      - name: Go vet
+        run: go vet ./...
+        working-directory: packages/platform
+      - name: Go build
+        run: go build ./...
+        working-directory: packages/platform
+
+  web:
+    name: Web Vault (WASM + Vite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+      - name: Build WASM bindings
+        run: wasm-pack build --target web
+        working-directory: packages/crypto/crates/zk-veil-wasm
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: packages/web/package-lock.json
+      - name: Install web dependencies
+        run: npm ci
+        working-directory: packages/web
+      - name: Build web app
+        run: npm run build
+        working-directory: packages/web
+
+  landing:
+    name: Landing Page (Vite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: packages/landing/package-lock.json
+      - name: Install landing dependencies
+        run: npm ci
+        working-directory: packages/landing
+      - name: Build landing page
+        run: npm run build
+        working-directory: packages/landing
