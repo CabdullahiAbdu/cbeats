@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #051b11;
+  color: #fdfbf7;
+  overflow: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Invisible Scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.hide-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════════════ */
+/*  Vault Transition Animations (B+C Hybrid)          */
+/* ═══════════════════════════════════════════════════ */
+
+/* Auth layer pushes back into the Z-axis and fades */
+@keyframes vaultPushBack {
+  0% {
+    transform: perspective(1200px) translateZ(0px);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: perspective(1200px) translateZ(-600px);
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+/* Dashboard arrives from slightly in front */
+@keyframes vaultArrive {
+  0% {
+    transform: perspective(1200px) translateZ(100px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  100% {
+    transform: perspective(1200px) translateZ(0px);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+/* Dashboard enter animation (for direct loads / after transition) */
+.vault-dashboard-enter {
+  animation: vaultFadeScale 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes vaultFadeScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Staggered section reveals */
+.stagger-1 { animation: staggerIn 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 100ms; opacity: 0; }
+.stagger-2 { animation: staggerIn 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 200ms; opacity: 0; }
+.stagger-3 { animation: staggerIn 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 350ms; opacity: 0; }
+.stagger-4 { animation: staggerIn 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 500ms; opacity: 0; }
+.stagger-5 { animation: staggerIn 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 650ms; opacity: 0; }
+
+@keyframes staggerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle pulse for "System Online" type indicators */
+@keyframes subtlePulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.animate-subtle-pulse {
+  animation: subtlePulse 3s ease-in-out infinite;
+}
+
