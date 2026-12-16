@@ -1,0 +1,25 @@
+[package]
+name = "zk-veil"
+version = "0.1.0"
+edition = "2024"
+description = "Zero-Knowledge Crypto Suite: E2EE with Hybrid Post-Quantum Cryptography"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/cbeats/crypto"
+keywords = ["zero-knowledge", "cryptography", "post-quantum", "ml-kem", "e2ee"]
+
+[dependencies]
+aes-gcm = "0.10"
+argon2 = "0.5"
+bip39 = { version = "2.1", features = ["zeroize"] }
+rand = "0.9"
+thiserror = "2.0"
+zeroize = { version = "1.9", features = ["derive"] }
+hex = "0.4"
+blake3 = "1.8.5"
+x25519-dalek = { version = "2.0", features = ["getrandom", "static_secrets"] }
+ml-kem = { version = "0.3.2", features = ["getrandom"] }
+hkdf = "0.13.0"
+sha2 = "0.11.0"
+rand_core = { version = "0.6.4", features = ["getrandom"] }
+byteorder = "1.5"
+fastcdc = "4.0.1"

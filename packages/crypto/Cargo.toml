@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/zk-veil", "crates/zk-veil-wasm"]
+resolver = "2"
